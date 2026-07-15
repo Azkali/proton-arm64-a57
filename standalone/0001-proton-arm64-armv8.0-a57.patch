@@ -1,0 +1,24 @@
+diff --git a/Makefile.in b/Makefile.in
+index 12c87cb5..82e52f80 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -53,8 +53,8 @@ REDIST_DIR := ./redist
+ 
+ i386_CFLAGS    := -mstackrealign -march=nocona -mtune=core-avx2 -mfpmath=sse
+ x86_64_CFLAGS  := -mcmodel=small -march=nocona -mtune=core-avx2 -mfpmath=sse
+-aarch64_CFLAGS := -march=armv8.2-a -mtune=cortex-x3
+-arm64ec_CFLAGS := -march=armv8.2-a -mtune=cortex-x3
++aarch64_CFLAGS := -march=armv8-a -mtune=cortex-a57
++arm64ec_CFLAGS := -march=armv8-a -mtune=cortex-a57
+ 
+ CFLAGS  = -O2 -fwrapv -fno-strict-aliasing
+ CFLAGS += -ggdb -ffunction-sections -fdata-sections -fno-omit-frame-pointer
+@@ -850,7 +850,7 @@ $(OBJ)/.vkd3d-proton-post-source:
+ ifneq ($(findstring aarch64,$(unix_ARCHS)),)
+ FEX_CMAKE_ARGS = \
+   -DENABLE_FEXCORE_PROFILER=True -DCMAKE_BUILD_TYPE=Release -DENABLE_LTO=False \
+-  -DBUILD_TESTING=False -DTUNE_CPU=none \
++  -DBUILD_TESTING=False -DTUNE_CPU=cortex-a57 \
+   -DCMAKE_TOOLCHAIN_FILE=$(FEX_SRC)/Data/CMake/toolchain_mingw.cmake \
+   -DOVERRIDE_VERSION=$$(cat $(FEX_SRC)/.git_describe) \
+   -DOVERRIDE_HASH=$$(cat $(FEX_SRC)/.git_rev)

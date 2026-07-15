@@ -1,0 +1,3 @@
+#!/bin/bash
+if [ "$1" = run ]; then shift; exec podman run --arch=arm64 "$@"; fi
+exec podman "$@"

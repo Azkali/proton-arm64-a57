@@ -45,6 +45,14 @@ On a real Switch (L4S 4.9 kernel):
 (the parts that were ARMv8.1). The i386 / x86_64 guest DLLs are unchanged — they run
 as x86 under FEX, so their baseline is irrelevant on the host.
 
+## Standalone compatibility tool
+
+The overlay approach above patches Valve's installed Proton in place. There is
+now also a **standalone build** — the complete Proton 11 arm64 tree (including
+`wineopenxr.dll`, which the overlay could not cover) rebuilt for ARMv8.0-A and
+packaged as its own tool under `compatibilitytools.d`, surviving Steam updates.
+See [standalone/](standalone/) for the build definition and install steps.
+
 ## Install
 
 Extract over your installed Proton (back up first):
